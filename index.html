@@ -1,0 +1,37 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+        <div class="header">
+            <div class="headerRoot">
+                <a href="index.html" class="headerLink">
+                    <div class="headerLogo">🍳</div>
+                    <div class="headerContent">
+                        <h2 class="headerTitle">Chefly</h2>
+                        <p class="headerTagline">Cook with what you have</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="heroSection">
+            <h1 class="heroTitle">Discover Recipes from Your Ingredients</h1>
+            <p class="heroDescription">Simply enter the ingredients you have, and we'll find delicious recipes you can make right now. No need to shop—cook with what's already in your kitchen!</p>
+        </div>
+        <div class="searchContainer">
+            <div class="searchBar">
+                <div class="chips" id="ingredientChips">
+                    <div class="chip">Tomato</div>
+                </div>
+                <div class="searchInputContainer">
+                    <input id="searchField" placeholder="Search Ingredients...">
+                </div>
+            </div>
+            <div id="ingredientDropdown" class="ingredientDropdown"></div>
+        </div>
+        <div class="recipesGrid">
+            <!-- Recipes will be dynamically added here -->
+        </div>
+        <script src="index.js"></script>
+    </body>
+</html>

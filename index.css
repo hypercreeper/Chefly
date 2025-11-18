@@ -1,0 +1,518 @@
+/* Shadow Color: #cecece */
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+:root {
+--main-bg-color: #F1F0DA;
+--alt-bg-color: #c3c2af;
+--main-text-color: black;
+--primary-color: #637081;
+--shadow-color: #383838;
+--red: #ff8a8a;
+--yellow: #fff64c;
+--green: #34ffbb;
+}
+body {
+    background-color: var(--main-bg-color);
+    margin: 0;
+}
+.header {
+    position: sticky;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    z-index: 1000;
+}
+.headerRoot {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding-left: 25px;
+    padding-right: 25px;
+    border-radius: 25px;
+    margin: 25px;
+    min-height: 75px;
+    box-shadow: 0px 5px 20px 1px var(--alt-bg-color);
+    background: linear-gradient(135deg, white 0%, #fafafa 100%);
+    transition: box-shadow 0.3s ease;
+}
+
+.headerRoot:hover {
+    box-shadow: 0px 8px 25px 2px var(--alt-bg-color);
+}
+
+.headerLink {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: unset;
+    width: 100%;
+    padding: 5px 0;
+}
+
+.headerLogo {
+    font-size: 2.5rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    transition: transform 0.2s ease;
+}
+
+.headerLink:hover .headerLogo {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.headerContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.headerTitle {
+    margin: 0;
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--main-text-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+.headerTagline {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+.heroSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heroTitle {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0 0 20px 0;
+    color: var(--main-text-color);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--main-text-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.heroDescription {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
+    max-width: 600px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.searchContainer {
+    position: relative;
+}
+.searchBar {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding-left: 10px;
+    padding-right: 20px;
+    border-radius: 25px;
+    margin: 40px 105px;
+    height: 50px;
+    box-shadow: 0px 5px 20px 1px var(--alt-bg-color);
+    background-color: white;
+    overflow-x: hidden;
+    white-space: nowrap;
+}
+.searchInputContainer {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+#searchField {
+    background-color: transparent;
+    border: none;
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    font-size: 19px;
+    outline: none;
+    width: 100%;
+}
+.ingredientDropdown {
+    position: fixed;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0px 5px 20px 1px var(--alt-bg-color);
+    margin-top: 5px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    width: auto;
+    min-width: 200px;
+}
+.ingredientDropdown.show {
+    display: block;
+}
+.ingredientDropdownItem {
+    /* position: fixed; */
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+.ingredientDropdownItem:last-child {
+    border-bottom: none;
+}
+.ingredientDropdownItem:hover {
+    background-color: #f5f5f5;
+}
+.chips {
+    margin-right: 5px;
+    display: flex;
+    flex-direction: row;
+    gap: 7px;
+}
+/* Chips in search bar (ingredient chips) - red/pink */
+#ingredientChips .chip,
+.searchBar .chip {
+    background-color: #ff8a8a;
+    border: 2px solid red;
+    padding: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 100px;
+    font-size: 14px;
+    float: left;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#ingredientChips .chip:hover,
+.searchBar .chip:hover {
+    opacity: 0.8;
+}
+
+/* Base chip styles */
+.chip {
+    padding: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 100px;
+    font-size: 14px;
+    float: left;
+    white-space: nowrap;
+}
+
+/* Chips in recipe grid (recipe chips) - primary color */
+.recipeChips .chip,
+.recipeChip {
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    color: white;
+    cursor: default;
+}
+.recipeChips .chip:hover,
+.recipeChip:hover {
+    opacity: 1;
+    background-color: var(--primary-color);
+}
+.hiddenLink {
+    text-decoration: none;
+    color: unset;
+}
+.recipesGrid {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 300px));
+    gap: 20px;
+    padding: 10px;
+}
+.recipeItem {
+    background-color: white;
+    width: 250px;
+    height: 310px;
+    border-radius: 15px;
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    flex-direction: column;
+}
+img.recipeItem {
+    width: 200px;
+    height: 200px;
+    border: 1px dashed black;
+    padding: 0;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.recipeImage {
+    width: 400px;
+    height: 400px;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+.centerer {
+    display: flex;
+    justify-content: center;
+
+}
+.content {
+    margin: 25px;
+
+}
+.contentRow {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 50px;
+}
+#directions {
+    margin-right: 100px;
+    font-size: 20px;
+}
+#ingredients {
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    margin-bottom:0px
+}
+.timerBody {
+    background-color: var(--primary-color);
+    min-width: 300px;
+    height: 450px;
+    border-radius: 25px;
+    box-shadow: 0px 5px 20px 1px var(--alt-bg-color);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    padding-top: 30px;
+}
+.timerFace {
+    background-color: white;
+    border-radius: 50%;
+    width: 250px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.timerHand {
+    position: absolute;
+    background-color: black;
+    transform-origin: bottom center;
+    border-radius: 4px;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(90deg);
+    }
+    50% {
+        transform: rotate(180deg);
+    }
+    75% {
+        transform: rotate(270deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    
+}
+/* Hour hand */
+.timerHand.hour {
+    width: 8px;
+    height: 70px;
+    margin-bottom: 70px;
+    background-color: #333;
+    transform: rotate(0deg); /* change with JS */
+    z-index: 3;
+    /* animation: rotate 86400s linear infinite forwards; */
+}
+
+/* Minute hand */
+.timerHand.minute {
+    width: 6px;
+    height: 90px;
+    margin-bottom: 90px;
+    background-color: #555;
+    transform: rotate(0deg);
+    z-index: 2;
+    /* animation: rotate 3600s linear infinite forwards; */
+
+}
+
+/* Second hand */
+.timerHand.second {
+    width: 3px;
+    height: 110px;
+    margin-bottom: 110px;
+    background-color: red;
+    transform: rotate(0deg);
+    z-index: 4;
+    /* animation: rotate 60s linear infinite forwards; */
+
+}
+
+/* Add a center cap */
+.timerFace::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: black;
+    border-radius: 50%;
+    z-index: 10;
+}
+.timerButton {
+    width: 75px;
+    height: 75px;
+    padding: 10px;
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    box-shadow: 0px 2px 10px 0px var(--shadow-color);
+    cursor: pointer;
+}
+.timerButton.stop {
+    background-color: var(--red);
+}
+.timerButton.play {
+    background-color: var(--green);
+}
+.timerButton.play:active {
+    background-color: white;
+}
+
+.timerButton:active {
+    box-shadow: 0px 2px 10px 0px var(--shadow-color) inset;
+}
+.timerBg {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 25px;
+    width: 250px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.timerDigital {
+    font-size: 34px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .headerRoot {
+        margin: 15px;
+        padding-left: 20px;
+        padding-right: 20px;
+        min-height: 65px;
+    }
+    
+    .headerLogo {
+        font-size: 2rem;
+    }
+    
+    .headerTitle {
+        font-size: 1.5rem;
+    }
+    
+    .headerTagline {
+        font-size: 0.75rem;
+    }
+    
+    .heroSection {
+        padding: 40px 20px 30px 20px;
+    }
+    
+    .heroTitle {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .heroDescription {
+        font-size: 1.1rem;
+        padding: 0 10px;
+    }
+    
+    .searchBar {
+        margin: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .headerRoot {
+        margin: 10px;
+        padding-left: 15px;
+        padding-right: 15px;
+        min-height: 60px;
+    }
+    
+    .headerLogo {
+        font-size: 1.8rem;
+    }
+    
+    .headerTitle {
+        font-size: 1.3rem;
+    }
+    
+    .headerTagline {
+        font-size: 0.7rem;
+    }
+    
+    .headerLink {
+        gap: 12px;
+    }
+    
+    .heroTitle {
+        font-size: 2rem;
+    }
+    
+    .heroDescription {
+        font-size: 1rem;
+    }
+    
+    .searchBar {
+        margin: 25px 15px;
+        padding-left: 8px;
+        padding-right: 15px;
+    }
+}
